@@ -1,0 +1,241 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSLC Percentage Calculator Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #020617, #0f172a, #1d4ed8, #38bdf8);
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    .top-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #dbeafe;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border-radius: 14px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input::placeholder {
+      color: #dbeafe;
+    }
+
+    input:focus {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 4px rgba(147,197,253,0.15);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 12px 25px rgba(34,197,94,0.25);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: none;
+      text-align: center;
+    }
+
+    .result h2 {
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .result p {
+      color: #e0f2fe;
+      font-size: 17px;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    .highlight {
+      font-size: 24px;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top-badge">Professional Edition</div>
+
+    <h1>SSLC Percentage Calculator</h1>
+    <p class="subtitle">Kerala SSLC Grade to Percentage Smart Calculator</p>
+
+    <div class="grid">
+      <div class="input-group">
+        <label>A+ Grades</label>
+        <input type="number" id="aplus" placeholder="A+ count">
+      </div>
+
+      <div class="input-group">
+        <label>A Grades</label>
+        <input type="number" id="a" placeholder="A count">
+      </div>
+
+      <div class="input-group">
+        <label>B+ Grades</label>
+        <input type="number" id="bplus" placeholder="B+ count">
+      </div>
+
+      <div class="input-group">
+        <label>B Grades</label>
+        <input type="number" id="b" placeholder="B count">
+      </div>
+
+      <div class="input-group">
+        <label>C+ Grades</label>
+        <input type="number" id="cplus" placeholder="C+ count">
+      </div>
+
+      <div class="input-group">
+        <label>C Grades</label>
+        <input type="number" id="c" placeholder="C count">
+      </div>
+
+      <div class="input-group">
+        <label>D+ Grades</label>
+        <input type="number" id="dplus" placeholder="D+ count">
+      </div>
+    </div>
+
+    <button onclick="calculatePercentage()">Calculate Percentage</button>
+
+    <div class="result" id="resultBox">
+      <h2>Final Result</h2>
+      <p id="totalMarks"></p>
+      <p class="highlight" id="percentage"></p>
+    </div>
+  </div>
+
+  <script>
+    function calculatePercentage() {
+      let Aplus = parseInt(document.getElementById('aplus').value) || 0;
+      let A = parseInt(document.getElementById('a').value) || 0;
+      let Bplus = parseInt(document.getElementById('bplus').value) || 0;
+      let B = parseInt(document.getElementById('b').value) || 0;
+      let Cplus = parseInt(document.getElementById('cplus').value) || 0;
+      let C = parseInt(document.getElementById('c').value) || 0;
+      let Dplus = parseInt(document.getElementById('dplus').value) || 0;
+
+      let total =
+        (Aplus * 9) +
+        (A * 8) +
+        (Bplus * 7) +
+        (B * 6) +
+        (Cplus * 5) +
+        (C * 4) +
+        (Dplus * 3);
+
+      let percentage = (total / 90) * 100;
+
+      document.getElementById('totalMarks').innerText = 'Total Grade Points: ' + total;
+      document.getElementById('percentage').innerText = 'Percentage: ' + percentage.toFixed(3) + '%';
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
